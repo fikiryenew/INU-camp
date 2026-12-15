@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas text-slate-800 antialiased;
+    font-feature-settings: 'ss01' on, 'cv02' on;
+  }
+
+  ::selection {
+    @apply bg-inu-200 text-inu-950;
+  }
+
+  *:focus-visible {
+    outline: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-solid border-transparent bg-slate-300 bg-clip-content;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 bg-clip-content;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .table-shell {
+    @apply w-full text-left text-sm;
+  }
+
+  .table-shell thead {
+    @apply bg-slate-50/80 text-[11px] uppercase tracking-[0.08em] text-slate-500;
+  }
+
+  .table-shell th {
+    @apply whitespace-nowrap px-4 py-3.5 font-semibold;
+  }
+
+  .table-shell td {
+    @apply border-t border-slate-100 px-4 py-3.5 align-middle;
+  }
+
+  .table-shell tbody tr {
+    @apply transition hover:bg-inu-50/60;
+  }
+
+  .field-label {
+    @apply text-[13px] font-semibold text-slate-700;
+  }
+
+  .link {
+    @apply font-semibold text-inu-700 underline-offset-4 transition hover:text-inu-900 hover:underline;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  footer,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .lg\:pl-\[272px\] {
+    padding-left: 0 !important;
+  }
+}
